@@ -2,6 +2,7 @@
 #define MY_MACRO_TYPES_H
 
 #include <string>
+#include <vector>
 
 
 struct Unit
@@ -54,6 +55,13 @@ struct DailyFood
     std::string date;
     int dailyActivityBonusCalories;
     double weight;
+
+    bool operator==(const DailyFood &other) const
+    {
+        return id == other.id && date == other.date &&
+               dailyActivityBonusCalories == other.dailyActivityBonusCalories &&
+               weight == other.weight;
+    }
 };
 
 struct XrefDailyFood

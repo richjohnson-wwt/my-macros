@@ -2,11 +2,28 @@
 
 #include <spdlog/spdlog.h>
 
+#include <cstdlib>
+#include <string>
+
+namespace
+{
+// MY_MACROS_DB_PATH is set by src/CMakeLists.txt to <repo>/db/my-macro.sqlite3.
+// Set the MY_MACROS_DB environment variable to use a different database file.
+std::string dbPath()
+{
+    if (const char *override = std::getenv("MY_MACROS_DB"))
+    {
+        return override;
+    }
+    return MY_MACROS_DB_PATH;
+}
+} // namespace
+
 MyMacroApp::MyMacroApp(wxFrame *parent)
-: m_dbFood("/Users/johnsori/Documents/code/cpp/MyMacroMvvm/db/my-macro.sqlite3"),
-    m_dbRecipe("/Users/johnsori/Documents/code/cpp/MyMacroMvvm/db/my-macro.sqlite3", &m_dbFood),
-    m_dbDaily("/Users/johnsori/Documents/code/cpp/MyMacroMvvm/db/my-macro.sqlite3"),
-    m_dbGoal("/Users/johnsori/Documents/code/cpp/MyMacroMvvm/db/my-macro.sqlite3"),
+: m_dbFood(dbPath()),
+    m_dbRecipe(dbPath(), &m_dbFood),
+    m_dbDaily(dbPath()),
+    m_dbGoal(dbPath()),
     m_foodModel(&m_dbFood, &m_foodListModel, &m_foodCommonModel), 
     m_foodEditModel(&m_dbFood, &m_foodListModel, &m_foodCommonModel), 
     m_foodListModel(&m_dbFood),

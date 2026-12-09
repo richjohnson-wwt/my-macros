@@ -205,19 +205,21 @@ cd build
 ctest
 ```
 
-Or run individual test executables:
+Or run individual test executables (from the build directory):
 
 ```bash
-./MacroCalculatorTest
-./WeightLossProjectorTest
-./OutlookPresenterTest
+./test/MacroCalculatorTest
+./test/WeightLossProjectorTest
+./test/OutlookPresenterTest
 ```
 
-For verbose output:
+To see failure details:
 
 ```bash
-ctest --verbose
+ctest --output-on-failure
 ```
+
+See the README for the full build instructions (uv + Conan + CMake).
 
 ## Test Framework
 
@@ -278,4 +280,4 @@ While this PR adds comprehensive coverage for the core business logic, additiona
 - All tests use mocks for external dependencies (views, models)
 - No database or UI required for these tests
 - Tests run in milliseconds
-- 100% of tested methods pass validation
+- Status: the suite currently builds, but 13 of 23 test cases fail because expected values do not match the presenter implementation (see README, "Running Tests")

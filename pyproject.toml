@@ -1,0 +1,9 @@
+[project]
+name = "my-macros"
+version = "0.1.0"
+description = "C++ My Macros MVP app; Python is only used to provide the Conan toolchain."
+readme = "README.md"
+requires-python = ">=3.9,<3.14"
+dependencies = [
+    "conan>=2.0.4,<3",
+]

@@ -6,6 +6,7 @@ find_package(spdlog REQUIRED)
 find_package(SQLiteCpp REQUIRED)
 find_package(nlohmann_json REQUIRED)
 find_package(wxWidgets COMPONENTS aui adv core base REQUIRED)
+include(${wxWidgets_USE_FILE})
 
 # Get all test files
 file(GLOB TEST_FILES "*.cpp")

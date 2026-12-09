@@ -122,7 +122,7 @@ DROP TABLE IF EXISTS daily_food;
 CREATE TABLE daily_food (
     id INTEGER PRIMARY KEY,
     date TEXT,
-    exercise_calorie_bonus INTEGER
+    exercise_calorie_bonus INTEGER,
     weight REAL
 );
 

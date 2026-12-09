@@ -4,6 +4,6 @@
         "conan": {}
     },
     "include": [
-        "/Users/johnsori/Documents/code/cpp/MyMacroMvvm/build/CMakePresets.json"
+        "build/CMakePresets.json"
     ]
 }

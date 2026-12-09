@@ -40,10 +40,10 @@ TEST_CASE("MacroCalculator - calculateProteinPercent", "[MacroCalculator]") {
     MacroCalculator calculator;
 
     SECTION("calculates protein percentage correctly") {
-        // 50g protein * 9 cal/g = 450 calories (note: implementation uses 9, not 4)
-        // 450 / 2000 = 22.5%
+        // 50g protein * 4 cal/g = 200 calories (FIXED: now uses correct 4 cal/g)
+        // 200 / 2000 = 10%
         double result = calculator.calculateProteinPercent(50.0, 2000);
-        CHECK(result == Approx(22.5).epsilon(0.01));
+        CHECK(result == Approx(10.0).epsilon(0.01));
     }
 
     SECTION("handles zero protein") {
@@ -52,8 +52,10 @@ TEST_CASE("MacroCalculator - calculateProteinPercent", "[MacroCalculator]") {
     }
 
     SECTION("handles fractional grams") {
+        // 25.5g protein * 4 = 102 calories
+        // 102 / 1500 = 6.8%
         double result = calculator.calculateProteinPercent(25.5, 1500);
-        CHECK(result > 0.0);
+        CHECK(result == Approx(6.8).epsilon(0.01));
     }
 }
 
@@ -61,10 +63,10 @@ TEST_CASE("MacroCalculator - calculateCarbPercent", "[MacroCalculator]") {
     MacroCalculator calculator;
 
     SECTION("calculates carb percentage correctly") {
-        // 100g carbs * 9 cal/g = 900 calories (note: implementation uses 9, not 4)
-        // 900 / 2000 = 45%
+        // 100g carbs * 4 cal/g = 400 calories (FIXED: now uses correct 4 cal/g)
+        // 400 / 2000 = 20%
         double result = calculator.calculateCarbPercent(100.0, 2000);
-        CHECK(result == Approx(45.0).epsilon(0.01));
+        CHECK(result == Approx(20.0).epsilon(0.01));
     }
 
     SECTION("handles zero carbs") {

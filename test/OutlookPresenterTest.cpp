@@ -43,7 +43,8 @@ TEST_CASE("OutlookPresenter - populateCalorieSection empty foods", "[OutlookPres
     Verify(Method(mockView, setTotalExerciseCaloriesForWeek).Using(0)).Once();
     Verify(Method(mockView, setTotalCaloriesForWeek).Using(0)).Once();
     CHECK(poundsLostValues.size() == 1);
-    CHECK(poundsLostValues[0] == "4.0"); // bmr 2000 * 7 = 14000 / 3500 = 4.0
+    // FIXED: Empty foods = 0 days, so bmr 2000 * 0 = 0 / 3500 = 0.0
+    CHECK(poundsLostValues[0] == "0.0");
 }
 
 TEST_CASE("OutlookPresenter - populateCalorieSection with exercise", "[OutlookPresenter]")
@@ -98,7 +99,7 @@ TEST_CASE("OutlookPresenter - populateCalorieSection with exercise", "[OutlookPr
     CHECK(exerciseCaloriesValues.size() == 1);
     CHECK(exerciseCaloriesValues[0] == 1500);
 
-    // BMR * 7 + exercise = 2000 * 7 + 1500 = 15500
+    // FIXED: BMR * 7 days (actual data) + exercise = 2000 * 7 + 1500 = 15500
     CHECK(bmrPlusValues.size() == 1);
     CHECK(bmrPlusValues[0] == "15500");
 
@@ -106,7 +107,7 @@ TEST_CASE("OutlookPresenter - populateCalorieSection with exercise", "[OutlookPr
     CHECK(deficitValues.size() == 1);
     CHECK(deficitValues[0] == "15500");
 
-    // Pounds lost = 15500 / 3500 * -1 = -4.428... (shown as positive 4.4)
+    // FIXED: Pounds lost = 15500 / 3500 = 4.428... (positive shows weight loss)
     CHECK(poundsLostValues.size() == 1);
     CHECK(poundsLostValues[0] == "4.4");
 }
@@ -175,7 +176,7 @@ TEST_CASE("OutlookPresenter - populateCalorieSection with food consumption", "[O
     CHECK(deficitValues.size() == 1);
     CHECK(deficitValues[0] == "4300");
 
-    // Pounds lost = 4300 / 3500 * -1 = -1.228... (shown as positive)
+    // FIXED: Pounds lost = 4300 / 3500 = 1.228... (positive shows weight loss)
     CHECK(poundsLostValues.size() == 1);
     // Should be approximately 1.2
     std::string poundsLost = poundsLostValues[0];
@@ -227,10 +228,10 @@ TEST_CASE("OutlookPresenter - populateCalorieSection calorie deficit scenarios",
         CHECK(deficitValues.size() == 1);
         CHECK(deficitValues[0] == "-1000");
 
-        // Pounds lost = -1000 / 3500 * -1 = 0.285... (should show weight gain)
+        // FIXED: Pounds lost = -1000 / 3500 = -0.285... (negative shows weight gain)
         CHECK(poundsLostValues.size() == 1);
         double poundsLost = std::stod(poundsLostValues[0]);
-        CHECK(poundsLost == Approx(0.3).epsilon(0.1));
+        CHECK(poundsLost == Approx(-0.3).epsilon(0.1));
     }
 
     SECTION("extreme calorie deficit") {
@@ -271,7 +272,7 @@ TEST_CASE("OutlookPresenter - populateCalorieSection calorie deficit scenarios",
         CHECK(deficitValues.size() == 1);
         CHECK(deficitValues[0] == "8400");
 
-        // Pounds lost = 8400 / 3500 * -1 = -2.4
+        // FIXED: Pounds lost = 8400 / 3500 = 2.4 (positive shows weight loss)
         CHECK(poundsLostValues.size() == 1);
         double poundsLost = std::stod(poundsLostValues[0]);
         CHECK(poundsLost == Approx(2.4).epsilon(0.1));
@@ -316,7 +317,7 @@ TEST_CASE("OutlookPresenter - populateCalorieSection calorie deficit scenarios",
         CHECK(deficitValues.size() == 1);
         CHECK(deficitValues[0] == "0");
 
-        // Pounds lost = 0 / 3500 * -1 = 0
+        // Pounds lost = 0 / 3500 = 0
         CHECK(poundsLostValues.size() == 1);
         CHECK(poundsLostValues[0] == "0.0");
     }
@@ -374,7 +375,7 @@ TEST_CASE("OutlookPresenter - populateCalorieSection weekly calculations", "[Out
         CHECK(deficitValues.size() == 1);
         CHECK(deficitValues[0] == "2100");
 
-        // Pounds lost = 2100 / 3500 * -1 = -0.6
+        // FIXED: Pounds lost = 2100 / 3500 = 0.6 (positive shows weight loss)
         CHECK(poundsLostValues.size() == 1);
         double poundsLost = std::stod(poundsLostValues[0]);
         CHECK(poundsLost == Approx(0.6).epsilon(0.1));
@@ -447,7 +448,7 @@ TEST_CASE("OutlookPresenter - 3500 calorie rule validation", "[OutlookPresenter]
         testObject.populateCalorieSection();
 
         // Deficit = 2000 - 500 = 1500
-        // Pounds lost = 1500 / 3500 * -1 = -0.428...
+        // FIXED: Pounds lost = 1500 / 3500 = 0.428... (positive shows weight loss)
         CHECK(poundsLostValues.size() == 1);
         double poundsLost = std::stod(poundsLostValues[0]);
         CHECK(poundsLost == Approx(0.4).epsilon(0.1));
@@ -475,7 +476,7 @@ TEST_CASE("OutlookPresenter - 3500 calorie rule validation", "[OutlookPresenter]
         testObject.populateCalorieSection();
 
         // Deficit = 4000 - 0 = 4000
-        // Pounds lost = 4000 / 3500 * -1 = -1.142...
+        // FIXED: Pounds lost = 4000 / 3500 = 1.142... (positive shows weight loss)
         CHECK(poundsLostValues.size() == 1);
         double poundsLost = std::stod(poundsLostValues[0]);
         CHECK(poundsLost == Approx(1.1).epsilon(0.1));

@@ -62,16 +62,16 @@ void OutlookPresenter::populateCalorieSection()
     m_outlookView->setTotalCaloriesForWeek(totalCalories);
 
     auto bmr = m_outlookModel->getBmr();
-    auto sevenDaysCalories = bmr * 7;
-    auto sevenDaysCaloriesPlusExercise = sevenDaysCalories + exerciseCalories;
-    auto deficit = sevenDaysCaloriesPlusExercise - totalCalories;
-    double poundsLost = (static_cast<double>(deficit) / 3500) * -1;
+    auto totalBmrCalories = bmr * dailyFoods.size();
+    auto totalCaloriesPlusExercise = totalBmrCalories + exerciseCalories;
+    auto deficit = totalCaloriesPlusExercise - totalCalories;
+    double poundsLost = static_cast<double>(deficit) / 3500;
     std::stringstream ss;
     ss << std::fixed << std::setprecision(1) << poundsLost;
     m_outlookView->setPredictedPoundsLost(ss.str());
 
     m_outlookView->setDeficitCalories(std::to_string(deficit));
-    m_outlookView->setBmrPlusExercise(std::to_string(sevenDaysCaloriesPlusExercise));
+    m_outlookView->setBmrPlusExercise(std::to_string(totalCaloriesPlusExercise));
 }
 
 void OutlookPresenter::populateGoalWeightSection()

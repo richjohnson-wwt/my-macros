@@ -9,9 +9,9 @@ WeightLossProjector::WeightLossProjector(const std::vector<double> &weights)
 
 void WeightLossProjector::calculate()
 {
-    for (int i = 1; i < m_y.size() + 1; i++) {
+    for (int i = 0; i < m_y.size(); i++) {
         m_x.push_back(i);
-        m_xy.push_back(i * m_y[i - 1]);
+        m_xy.push_back(i * m_y[i]);
         m_x2.push_back(i * i);
     }
 

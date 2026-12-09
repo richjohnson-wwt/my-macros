@@ -13,7 +13,7 @@ double MacroCalculator::calculateFatPercent(double fatGrams, int totalCalories) 
 double MacroCalculator::calculateProteinPercent(double proteinGrams, int totalCalories) {
     double percentProtein = 0.0;
     if (proteinGrams > 0) {
-        auto proteinCal = totalCalories - (totalCalories - (proteinGrams * 9));
+        auto proteinCal = totalCalories - (totalCalories - (proteinGrams * 4));
         percentProtein = ((static_cast<double>(proteinCal)) / totalCalories) * 100;
     }
     return percentProtein;
@@ -22,7 +22,7 @@ double MacroCalculator::calculateProteinPercent(double proteinGrams, int totalCa
 double MacroCalculator::calculateCarbPercent(double carbGrams, int totalCalories) {
     double percentCarb = 0.0;
     if (carbGrams > 0) {
-        auto carbCal = totalCalories - (totalCalories - (carbGrams * 9));
+        auto carbCal = totalCalories - (totalCalories - (carbGrams * 4));
         percentCarb = ((static_cast<double>(carbCal)) / totalCalories) * 100;
     }
     return percentCarb;
